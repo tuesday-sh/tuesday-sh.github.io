@@ -42,12 +42,13 @@
         Tuesday.sh (<code>sh.tuesday.pro</code>, <code>sh.tuesday.app</code>, and <code>https://tuesday.sh</code>) provides homelab, network hardware, and smart-home software update &amp; security bulletin tracking. We design our mobile and web applications around strict data minimization and ephemeral processing.
       </p>
 
-      <h2>1. Zero Camera Photo Storage (Ephemeral RAM-Only Processing)</h2>
-      <p>When you use the optional AI photo hardware identification feature to identify a router, switch, or IoT device:</p>
+      <h2>1. Third-Party AI Hardware Identification &amp; Zero Photo Storage</h2>
+      <p>When you use the optional AI photo or clue hardware identification feature to identify a router, switch, or smart-home device:</p>
       <ul>
-        <li>Camera frames are transmitted over encrypted TLS 1.3 with the strict header <code>X-Tuesday-Image-Retention: none_ephemeral_ram_only</code>.</li>
-        <li>Images are analyzed strictly in volatile memory (RAM) to extract hardware model numbers, barcodes, or MAC OUI prefixes and are <strong>immediately wiped from memory</strong> upon completion of the request.</li>
-        <li><strong>We never write, store, or retain user camera photos</strong> on disk, in databases, in application logs, or in cloud object storage buckets.</li>
+        <li><strong>Third-Party AI Partners</strong>: Requests that do not match our local hardware catalog are forwarded over encrypted TLS 1.3 from <code>api.tuesday.sh</code> to our commercial third-party AI partners—<strong>Elastix.ai</strong> (primary) and <strong>Google Cloud Gemini API</strong> (automatic backup)—solely to identify the hardware make and model.</li>
+        <li><strong>What Is Sent</strong>: Only the downscaled hardware photo(s) you capture or upload and any optional brand/model clues you enter. We never send your name, email address, location, or photo library history.</li>
+        <li><strong>Zero Photo Storage &amp; No AI Training</strong>: Camera frames are sent with the strict header <code>X-Tuesday-Image-Retention: none_ephemeral_ram_only</code>, processed in temporary memory only, and <strong>immediately discarded</strong> once the response returns. <strong>We never write, store, or retain user camera photos</strong> on disk, in databases, in application logs, or in cloud storage buckets, and neither Elastix.ai nor Google Cloud uses your photos or prompts to train foundation models.</li>
+        <li><strong>Optional Feature</strong>: Using AI identification is completely optional—Manual Entry and Barcode Scan are always available without sending photos to third-party AI services.</li>
       </ul>
 
       <h2>2. Information We Collect</h2>
