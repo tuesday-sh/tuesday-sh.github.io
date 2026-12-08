@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Tuesday Dispatch #1 (8 December 2026)</title>
+  <link rel="canonical" href="https://tuesday.sh/dispatch/2026-12-08/" />
+  <meta name="description" content="Ten calm minutes for your home network and homelab. No affiliate spam, just the real diffs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tuesday.sh" />
+  <meta property="og:title" content="The Tuesday Dispatch #1 (8 December 2026)" />
+  <meta property="og:description" content="Ten calm minutes for your home network and homelab. No affiliate spam, just the real diffs." />
+  <meta property="og:url" content="https://tuesday.sh/dispatch/2026-12-08/" />
+  <meta property="og:image" content="https://tuesday.sh/dispatch/2026-12-08/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Tuesday Dispatch #1 (8 December 2026) — Blinkenlights don't patch themselves" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Tuesday Dispatch #1 (8 December 2026)" />
+  <meta name="twitter:description" content="Ten calm minutes for your home network and homelab. No affiliate spam, just the real diffs." />
+  <meta name="twitter:image" content="https://tuesday.sh/dispatch/2026-12-08/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body style="margin:0; padding:0; background-color:#FFFFFF; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#0F172A; -webkit-font-smoothing:antialiased;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFFFFF; padding:24px 16px 48px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%;">
+          <!-- 1. Fing-inspired 3-column utility bar -->
+          <tr>
+            <td style="padding:0 0 18px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="left" width="36%" style="font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:700; color:#0F172A; white-space:nowrap;">
+                    <a href="https://tuesday.sh" style="color:#0F172A; text-decoration:none;"><img src="data:image/png;base64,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" width="22" height="22" alt="Tuesday.sh" style="display:inline-block; vertical-align:middle; border-radius:5px; margin-right:7px;" /><span style="vertical-align:middle;">tuesday.sh</span></a>
+                  </td>
+                  <td align="center" width="28%" style="font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12.5px; color:#64748B;">
+                    2026.12.08
+                  </td>
+                  <td align="right" width="36%" style="font-size:12.5px;">
+                    <a href="https://tuesday.sh/dispatch/2026-12-08/" style="color:#64748B; text-decoration:underline; text-underline-offset:2px;">View in browser</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 2. Rounded masthead banner (email-safe HTML/CSS) -->
+          <tr>
+            <td style="padding:0 0 26px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-radius:14px; border:1px solid #E2E8F0; background:linear-gradient(135deg, #FFF7ED 0%, #F8FAFC 52%, #EEF2FF 100%); background-color:#FFF7ED;">
+                <tr>
+                  <td align="center" style="padding:26px 20px 24px 20px;">
+                    <div style="font-family:'JetBrains Mono',ui-monospace,monospace; font-size:11px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; color:#B45309; margin-bottom:8px;">
+                      PATCH TUESDAY BRIEFING &middot; ISSUE #01
+                    </div>
+                    <div style="font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:32px; line-height:1.12; font-weight:700; letter-spacing:-0.025em; color:#0F172A;">
+                      <span style="font-size:17px; font-weight:600; color:#64748B; vertical-align:6px; margin-right:4px;">the</span>Tuesday Dispatch
+                    </div>
+                    <div style="width:72px; height:3px; background-color:#E57819; border-radius:2px; margin:14px auto 0 auto;"></div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 3. Self-Host Weekly-inspired centered title, witty subtitle, and byline -->
+          <tr>
+            <td align="center" style="padding:0 8px 20px 8px;">
+              <h1 style="font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:26px; line-height:1.22; font-weight:700; letter-spacing:-0.02em; color:#0F172A; margin:0 0 8px 0;">
+                The Tuesday Dispatch #1 (8 December 2026)
+              </h1>
+              <p style="font-size:15.5px; line-height:1.45; color:#475569; margin:0 0 12px 0;">
+                Blinkenlights don't patch themselves
+              </p>
+              <p style="font-size:12.5px; color:#64748B; margin:0;">
+                By Aaron Bronow &bull; 08 Dec 2026
+              </p>
+            </td>
+          </tr>
+
+          <!-- 4. Compact "This Month's Diff" muted box (no third-party sponsors) -->
+          <tr>
+            <td style="padding:0 0 24px 0;">
+              <div style="background-color:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:13px 16px; font-size:13.5px; line-height:1.5; color:#334155;">
+                <strong style="color:#0F172A;">This Month's Diff:</strong> 4 active CISA KEVs worth checking · 2 home hardware recalls · 3 major homelab releases · 2 EOL nudges · ~4 min read. Powered by <a href="https://tuesday.sh" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;">Tuesday.sh</a>.
+              </div>
+            </td>
+          </tr>
+
+          <!-- 5. Editorial Body -->
+          <tr>
+            <td style="padding:0 4px;">
+              <p style="margin:0 0 15px 0; font-size:15.5px; line-height:1.62; color:#1E293B;">Most of the boxes blinking in your closet don't need babysitting. They just need ten quiet minutes once a month so you don't end up troubleshooting a broken router at 11 p.m. on a Sunday.</p>
+<p style="margin:0 0 15px 0; font-size:15.5px; line-height:1.62; color:#1E293B;">That's what this newsletter is for. Every month right around Patch Tuesday, we pull the real firmware fixes, active CISA exploits, and physical home-gear recalls that actually matter — and leave the fear-mongering on the cutting room floor.</p>
+<hr style="border:none; border-top:2px solid #E57819; margin:24px 0 22px 0;" />
+<h2 style="font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:21px; line-height:1.25; font-weight:700; color:#0F172A; margin:26px 0 12px 0; letter-spacing:-0.015em;">This Edition's Highlights</h2>
+<div style="background-color:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:11px 14px; margin:0 0 18px 0; font-size:12.5px; line-height:1.55; color:#475569;"><div style="margin-bottom:4px;"><strong style="color:#0F172A;">What does it mean?</strong> &mdash; <a href="https://tuesday.sh/standard" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;">How we grade advisories &rarr;</a></div><div><strong style="color:#0F172A;">CVE</strong> (tracked security bug) &middot; <strong style="color:#0F172A;">CISA KEV</strong> (actively exploited in the wild &mdash; patch first) &middot; <strong style="color:#0F172A;">CPSC</strong> (U.S. physical safety recall) &middot; <strong style="color:#0F172A;">EOL</strong> (vendor stopped shipping security updates)</div></div>
+<ul style="margin:10px 0 18px 0; padding-left:20px; color:#1E293B;">
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">Synology NAS (<a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10441" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;">CVE-2024-10441</a> — CISA KEV):</strong> CISA added this DiskStation Manager flaw (<code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">Synology-SA-24:20</code>) to its actively exploited list on November 18. If you haven't checked <em>Control Panel → Update &amp; Restore</em> in a while, make sure you're on at least DSM <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">7.2.2-72806-1</code> (<code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">7.2.1-69057-6</code> on 7.2.1, or <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">1.1-65374</code> on BeeStation). Already auto-updating? You're probably fine — take 30 seconds to verify.</li>
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">LiteLLM Proxy (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-40217" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;">CVE-2026-40217</a> — CISA KEV):</strong> Running LiteLLM in Docker as a local AI gateway? Versions before <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">1.83.11</code> have a sandbox escape in the custom-code guardrail endpoint that can run code as root inside the container. Pull <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">&gt;= 1.83.11</code> and keep the proxy bound to your LAN or Tailscale, not the public internet.</li>
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">Xen Orchestra (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133469" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;">CVE-2026-133469</a> — CISA KEV):</strong> Added to CISA KEV on November 25 with a 9.8 severity score. A malformed cookie can trick <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">xo-server</code> into handing back a valid session without a password. If you run XCP-ng + Xen Orchestra, update to <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">6.9.2</code> or <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">6.10.1</code> first. (Running Proxmox or Unraid? Skip right past this one.)</li>
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">Linux OpenSSH (<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123158" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;">CVE-2026-123158</a> — CISA KEV):</strong> An authentication bypass in Linux OpenSSH builds hit CISA's list in early November. Good excuse to run your routine distro security updates on any Linux server, Pi, or jump host with SSH enabled.</li>
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">Physical Safety Check — Bose S1 Pro &amp; DREO Space Heaters (CPSC):</strong> Security isn't just firmware. The CPSC recalled <a href="https://www.cpsc.gov/Recalls/2027/Bose-Recalls-Lithium-Ion-Battery-Packs-for-S1-Pro-and-S1-Pro-Bluetooth-Speaker-Systems-Due-to-Risk-of-Injury-from-Fire-and-Overheating-Hazards-0" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;">Bose S1 Pro / S1 Pro+ battery packs (#27065)</a> for overheating/fire risk, plus <a href="https://cpsc.gov/Recalls/2027/DREO-Recalls-DR-HSH015-Space-Heaters-Due-to-Fire-and-Burn-Hazards" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;">DREO DR-HSH015 space heaters (#27054)</a> right as winter heating season ramps up. If either is sitting in your house or office, unplug it and claim the free replacement.</li>
+</ul>
+<h2 style="font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:21px; line-height:1.25; font-weight:700; color:#0F172A; margin:26px 0 12px 0; letter-spacing:-0.015em;">Worth Watching (Releases &amp; Quiet Fixes)</h2>
+<ul style="margin:10px 0 18px 0; padding-left:20px; color:#1E293B;">
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">Proxmox VE <a href="https://pve.proxmox.com/wiki/Roadmap#Proxmox<em>VE</em>9.3" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;"><code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">v9.3</code></a> | Hypervisor:</strong> Dropped November 25 on Debian 13.8 (Trixie) with Linux 7.0, ZFS 2.4, a new centralized cluster SAN view, and persistent VM/container identities across migrations.</li>
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">Home Assistant <a href="https://www.home-assistant.io/blog/2026/11/04/release-202611/" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;"><code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">2026.11</code></a> | Smart Home:</strong> One of their biggest releases yet — HACS is now built straight into core as the native <strong style="color:#0F172A;">Marketplace</strong> (<code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">Settings → Marketplace</code>), plus target exclusions so you can say &quot;turn off all living room lights <em>except</em> the aquarium.&quot;</li>
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">UniFi OS <a href="https://community.ui.com/releases" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;"><code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">v6.0.19</code> &amp; Network <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">v11</code></a> | Gateway:</strong> Brings WireGuard traffic-flow fixes, 58+ upstream package CVE patches, and Ubiquiti's move to PostgreSQL and zone-based firewalls (note: legacy USG gateways stop at Network 10.6). Worth reading the release notes before clicking upgrade on a work-from-home morning.</li>
+</ul>
+<h2 style="font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:21px; line-height:1.25; font-weight:700; color:#0F172A; margin:26px 0 12px 0; letter-spacing:-0.015em;">End-of-Life Corner</h2>
+<ul style="margin:10px 0 18px 0; padding-left:20px; color:#1E293B;">
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">Proxmox VE <a href="https://endoflife.date/proxmox-ve" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;"><code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">8.x</code></a> | Hypervisor</strong> — Support: <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">Active → EOL</code> (Aug 2026). Still humming along, but security updates have stopped. With <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">9.3</code> now out, it's a good winter weekend project to plan the jump.</li>
+<li style="margin:0 0 12px 0; font-size:15.5px; line-height:1.58; color:#1E293B;"><strong style="color:#0F172A;">OpenWrt <a href="https://endoflife.date/openwrt" style="color:#C2410C; font-weight:600; text-decoration:underline; text-underline-offset:2px;"><code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">24.10</code></a> | Router Firmware</strong> — Support: <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">Active → EOL</code> (Sep 2026). If you have a flash-it-and-forget-it OpenWrt router in the closet, schedule an upgrade to <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">25.12.6</code>.</li>
+</ul>
+<h2 style="font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:21px; line-height:1.25; font-weight:700; color:#0F172A; margin:26px 0 12px 0; letter-spacing:-0.015em;">Quick Checkup Corner</h2>
+<p style="margin:0 0 15px 0; font-size:15.5px; line-height:1.62; color:#1E293B;">Curious which services on your Linux box or NAS are actually listening on your network instead of just <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">localhost</code>? Run this 1-liner:</p>
+<pre style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:14px 16px; margin:14px 0 18px 0; overflow-x:auto; font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; line-height:1.55; color:#0F172A;"><code>$ ss -tulpn | grep -v 127.0.0.</code></pre>
+<p style="margin:0 0 15px 0; font-size:15.5px; line-height:1.62; color:#1E293B;">Anything showing <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">0.0.0.0</code> or <code style="font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:#F1F5F9; color:#0F172A; padding:1px 5px; border-radius:4px;">::</code> is reachable from the rest of your LAN — worth a 30-second sanity check.</p>
+<div style="background:#FFF7ED; border-left:3px solid #E57819; border-radius:0 8px 8px 0; padding:14px 16px; margin:20px 0; font-size:15px; line-height:1.55; color:#334155;"><strong style="color:#0F172A;">Pro Tip:</strong> Put your smart lightbulbs and cheap Wi-Fi gadgets on your guest Wi-Fi. Think of it like a guest bedroom — polite, comfortable, and nowhere near your filing cabinet.</div>
+            </td>
+          </tr>
+
+          <!-- 6. Centered Primary CTA Button -->
+          <tr>
+            <td align="center" style="padding:18px 0 28px 0;">
+              <a href="https://tuesday.sh" style="display:inline-block; background-color:#E57819; color:#FFFFFF; font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:700; text-decoration:none; padding:12px 24px; border-radius:8px;">
+                Track Your Gear with Tuesday.sh
+              </a>
+            </td>
+          </tr>
+
+          <!-- 7. Footer -->
+          <tr>
+            <td style="border-top:1px solid #E2E8F0; padding:22px 4px 0 4px; font-size:13.5px; line-height:1.6; color:#475569;">
+              <p style="margin:0 0 14px 0;">
+                What did you think of this edition? Hit reply &mdash; it goes straight to my inbox.
+              </p>
+              <p style="margin:0 0 18px 0;">
+                See you next Patch Tuesday,<br />
+                <strong style="color:#0F172A;">Aaron from Tuesday.sh</strong>
+              </p>
+              <p style="margin:0 0 14px 0; font-size:13px;">
+                <strong style="color:#0F172A;">Get Tuesday.sh:</strong>
+                <a href="https://play.google.com/store/apps/details?id=sh.tuesday.app" style="color:#C2410C; font-weight:600; text-decoration:underline; margin-left:6px;">Google Play</a>
+                &middot;
+                <a href="https://tuesday.sh" style="color:#C2410C; font-weight:600; text-decoration:underline;">Web &amp; iOS</a>
+              </p>
+              <p style="margin:0; font-size:12px; color:#64748B;">
+                You're receiving this because you subscribed to The Tuesday Dispatch at <a href="https://tuesday.sh/dispatch" style="color:#64748B;">tuesday.sh/dispatch</a>. Zero ad tracking, zero affiliate spam.
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

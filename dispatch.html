@@ -9,6 +9,13 @@
   <meta property="og:description" content="Monthly hardware, hypervisor, and firmware advisories for homelabbers. Zero ad tracking, one-click unsubscribe.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tuesday.sh/dispatch">
+  <meta property="og:image" content="https://tuesday.sh/assets/dispatch-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Tuesday Dispatch — Tuesday.sh">
+  <meta name="twitter:description" content="Monthly hardware, hypervisor, and firmware advisories for homelabbers. Zero ad tracking, one-click unsubscribe.">
+  <meta name="twitter:image" content="https://tuesday.sh/assets/dispatch-og.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -261,7 +268,7 @@
         <div id="dispatchStatus" class="dispatch-status" role="status" aria-live="polite"></div>
 
         <div class="dispatch-meta">
-          Zero ad tracking • One-click unsubscribe • <a href="https://buttondown.com/tuesday.sh/archive/" target="_blank" rel="noopener noreferrer">Browse archive ↗</a>
+          Zero ad tracking • One-click unsubscribe • <a href="#archive">Browse archive ↓</a>
         </div>
       </section>
 
@@ -277,6 +284,17 @@
         <div class="dispatch-pillar">
           <h2>EOL Runway Warnings</h2>
           <p>Early heads-up before vendor security support expires so you can plan replacements on your own schedule.</p>
+        </div>
+      </section>
+
+      <section id="archive" class="dispatch-card" aria-label="Published issues" style="margin-top:24px;">
+        <h2 style="margin:0 0 12px 0; font-size:1.1rem;">Recent Issues</h2>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a href="/dispatch/2026-12-08/" style="display:block; padding:14px 16px; border:1px solid rgba(148,163,184,0.28); border-radius:10px; text-decoration:none; color:inherit;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#E57819; font-weight:700; margin-bottom:4px;">ISSUE #1 • 2026.12.08</div>
+            <div style="font-weight:700; font-size:1rem; margin-bottom:4px;">Synology, LiteLLM, and a winter space heater check</div>
+            <div style="font-size:0.88rem; opacity:0.8;">Blinkenlights don't patch themselves — 4 active CISA KEVs, 2 home hardware recalls, 3 homelab releases, 2 EOL nudges.</div>
+          </a>
         </div>
       </section>
     </div>
